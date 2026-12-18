@@ -1,0 +1,267 @@
+{
+  "categorias": [
+    { "id": "especiales", "nombre": "Especiales", "descripcion": "Los clásicos de la casa, listos para disfrutar" },
+    { "id": "parrilladas", "nombre": "Parrilladas", "descripcion": "A la parrilla, como se debe" },
+    { "id": "menestras", "nombre": "Menestras", "descripcion": "Con sopa, arroz, menestra, ensalada y maduro" },
+    { "id": "mixtos", "nombre": "Mixtos", "descripcion": "Dos proteínas en un solo plato" },
+    { "id": "pinchos", "nombre": "Pinchos", "descripcion": "Perfectos para picar o acompañar" },
+    { "id": "porciones", "nombre": "Porciones", "descripcion": "" },
+    { "id": "bebidas", "nombre": "Bebidas", "descripcion": "" }
+  ],
+  "platos": [
+    {
+      "id": "especial-pollo",
+      "categoria": "especiales",
+      "nombre": "Especial de Pollo",
+      "descripcion": "Papa frita · Ensalada · Filete de pollo",
+      "precio": 4.00,
+      "imagen": "img/platos/01_especial_de_pollo.webp",
+      "imagen_thumb": "img/platos/01_especial_de_pollo-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "especial-chuleta",
+      "categoria": "especiales",
+      "nombre": "Especial de Chuleta",
+      "descripcion": "Papa frita · Ensalada · Filete de chuleta",
+      "precio": 5.00,
+      "imagen": "img/platos/02_especial_de_chuleta.webp",
+      "imagen_thumb": "img/platos/02_especial_de_chuleta-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "alitas",
+      "categoria": "especiales",
+      "nombre": "Alitas",
+      "descripcion": "Papa frita · Ensalada · 6 alitas con salsa. Salsas: BBQ / Teriyaki / Mostaza / Picante",
+      "precio": 5.50,
+      "imagen": "img/platos/03_alitas_bbq.webp",
+      "imagen_thumb": "img/platos/03_alitas_bbq-thumb.webp",
+      "imagen_detalle": "img/platos/24_alitas_4_salsas.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "churrasco",
+      "categoria": "especiales",
+      "nombre": "Churrasco",
+      "descripcion": "Arroz · Papa frita · Ensalada · Aguacate · Huevo · Filete de carne",
+      "precio": 5.99,
+      "imagen": "img/platos/04_churrasco.webp",
+      "imagen_thumb": "img/platos/04_churrasco-thumb.webp",
+      "etiquetas": ["Más pedido"],
+      "disponible": true
+    },
+    {
+      "id": "chuleta-parrillera",
+      "categoria": "especiales",
+      "nombre": "Chuleta Parrillera",
+      "descripcion": "Ensalada · Papas cocinadas · Chuleta · 2 chorizos paisas",
+      "precio": 5.00,
+      "imagen": "img/platos/05_chuleta_parrillera.webp",
+      "imagen_thumb": "img/platos/05_chuleta_parrillera-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "hamburguesa",
+      "categoria": "especiales",
+      "nombre": "Hamburguesa",
+      "descripcion": "Pan · Carne molida de res · Vegetales · Queso · Papa frita",
+      "precio": 3.50,
+      "imagen": "img/platos/06_hamburguesa.webp",
+      "imagen_thumb": "img/platos/06_hamburguesa-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "parrillada-familiar",
+      "categoria": "parrilladas",
+      "nombre": "Parrillada Familiar",
+      "descripcion": "4 sopas · 2 presas de pollo · 2 carnes · 2 chuletas · Papa · Choclo · Maduro · Ensalada · 1 chorizo · 1 botón · 1 morcilla",
+      "precio": 19.99,
+      "imagen": "img/platos/07_parrillada_familiar.webp",
+      "imagen_thumb": "img/platos/07_parrillada_familiar-thumb.webp",
+      "etiquetas": ["Para compartir"],
+      "disponible": true
+    },
+    {
+      "id": "parrillada-personal",
+      "categoria": "parrilladas",
+      "nombre": "Parrillada Personal",
+      "descripcion": "1 presa de pollo · 1 carne · 1 chuleta · Papa · Choclo · Maduro · Ensalada · Chorizo",
+      "precio": 7.99,
+      "imagen": "img/platos/08_parrillada_personal.webp",
+      "imagen_thumb": "img/platos/08_parrillada_personal-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "menestra-chuleta",
+      "categoria": "menestras",
+      "nombre": "Menestra de Chuleta",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta",
+      "precio": 5.50,
+      "imagen": "img/platos/09_menestra_de_chuleta.webp",
+      "imagen_thumb": "img/platos/09_menestra_de_chuleta-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "menestra-carne",
+      "categoria": "menestras",
+      "nombre": "Menestra de Carne",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Carne",
+      "precio": 5.50,
+      "imagen": "img/platos/10_menestra_de_carne.webp",
+      "imagen_thumb": "img/platos/10_menestra_de_carne-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "menestra-pollo",
+      "categoria": "menestras",
+      "nombre": "Menestra de Pollo",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo",
+      "precio": 5.50,
+      "imagen": "img/platos/11_menestra_de_pollo.webp",
+      "imagen_thumb": "img/platos/11_menestra_de_pollo-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "menestra-camaron",
+      "categoria": "menestras",
+      "nombre": "Menestra de Camarón",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Camarón",
+      "precio": 5.50,
+      "imagen": "img/platos/12_menestra_de_camaron.webp",
+      "imagen_thumb": "img/platos/12_menestra_de_camaron-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-chuleta-pollo",
+      "categoria": "mixtos",
+      "nombre": "Mixto Chuleta / Pollo",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y pollo",
+      "precio": 6.50,
+      "imagen": "img/platos/13_mixto_chuleta_pollo.webp",
+      "imagen_thumb": "img/platos/13_mixto_chuleta_pollo-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-chuleta-carne",
+      "categoria": "mixtos",
+      "nombre": "Mixto Chuleta / Carne",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y carne",
+      "precio": 6.50,
+      "imagen": "img/platos/14_mixto_chuleta_carne.webp",
+      "imagen_thumb": "img/platos/14_mixto_chuleta_carne-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-chuleta-camaron",
+      "categoria": "mixtos",
+      "nombre": "Mixto Chuleta / Camarón",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y camarón",
+      "precio": 6.50,
+      "imagen": "img/platos/15_mixto_chuleta_camaron.webp",
+      "imagen_thumb": "img/platos/15_mixto_chuleta_camaron-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-pollo-carne",
+      "categoria": "mixtos",
+      "nombre": "Mixto Pollo / Carne",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo y carne",
+      "precio": 6.50,
+      "imagen": "img/platos/16_mixto_pollo_carne.webp",
+      "imagen_thumb": "img/platos/16_mixto_pollo_carne-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-pollo-camaron",
+      "categoria": "mixtos",
+      "nombre": "Mixto Pollo / Camarón",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo y camarón",
+      "precio": 6.50,
+      "imagen": "img/platos/17_mixto_pollo_camaron.webp",
+      "imagen_thumb": "img/platos/17_mixto_pollo_camaron-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "mixto-carne-camaron",
+      "categoria": "mixtos",
+      "nombre": "Mixto Carne / Camarón",
+      "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Carne y camarón",
+      "precio": 6.50,
+      "imagen": "img/platos/18_mixto_carne_camaron.webp",
+      "imagen_thumb": "img/platos/18_mixto_carne_camaron-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "costilla",
+      "categoria": "mixtos",
+      "nombre": "Costilla",
+      "descripcion": "Papa frita · Ensalada · Costilla con salsa. Salsas: BBQ / Teriyaki / Mostaza / Picante",
+      "precio": 8.99,
+      "imagen": "img/platos/19_costilla_bbq.webp",
+      "imagen_thumb": "img/platos/19_costilla_bbq-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "pincho-pollo",
+      "categoria": "pinchos",
+      "nombre": "Pincho de Pollo",
+      "descripcion": "Filete de pollo · Papa · Maduro · Ensalada · Chorizo",
+      "precio": 3.50,
+      "imagen": "img/platos/20_pincho_de_pollo.webp",
+      "imagen_thumb": "img/platos/20_pincho_de_pollo-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "pincho-carne",
+      "categoria": "pinchos",
+      "nombre": "Pincho de Carne",
+      "descripcion": "Filete de carne · Papa · Choclo · Maduro · Ensalada · Chorizo",
+      "precio": 4.00,
+      "imagen": "img/platos/21_pincho_de_carne.webp",
+      "imagen_thumb": "img/platos/21_pincho_de_carne-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "pincho-camaron",
+      "categoria": "pinchos",
+      "nombre": "Pincho de Camarón",
+      "descripcion": "Camarón · Papa · Maduro · Ensalada · Chorizo",
+      "precio": 3.50,
+      "imagen": "img/platos/22_pincho_de_camaron.webp",
+      "imagen_thumb": "img/platos/22_pincho_de_camaron-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    },
+    {
+      "id": "pinchos-mixtos",
+      "categoria": "pinchos",
+      "nombre": "Pinchos Mixtos",
+      "descripcion": "Pollo · Carne o Camarón · Papa · Maduro · Ensalada · Chorizo",
+      "precio": 5.00,
+      "imagen": "img/platos/23_pinchos_mixtos.webp",
+      "imagen_thumb": "img/platos/23_pinchos_mixtos-thumb.webp",
+      "etiquetas": [],
+      "disponible": true
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Asador J"A · Menú Digital — Parrilladas y Menestras</title>
+  <meta name="description" content="Menú digital de El Asador J\"A: parrilladas, menestras, mixtos y pinchos. Pide por WhatsApp.">
+  <meta name="theme-color" content="#0d0907">
+
+  <!-- Open Graph (se comparte bien por WhatsApp) -->
+  <meta property="og:title" content="El Asador J\"A · Menú Digital">
+  <meta property="og:description" content="Parrilladas y Menestras. Mira el menú y pide por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/logo.webp">
+
+  <!-- Iconos y PWA -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ======= ENCABEZADO ======= -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <canvas class="hero-embers" id="embers" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <img class="hero-logo" src="img/logo.webp" width="512" height="767" alt="Logo de El Asador J&quot;A">
+      <p class="hero-eyebrow">Parrilladas y Menestras</p>
+      <h1 class="hero-title">EL ASADOR <span>J"A</span></h1>
+      <p class="hero-sub">Fuego, sabor y los mejores platos a la parrilla</p>
+
+      <label class="search" for="buscador">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="buscador" type="search" placeholder="Buscar un plato… ej: chuleta, camarón, alitas" autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <!-- ======= NAVEGACIÓN DE CATEGORÍAS (sticky) ======= -->
+  <nav class="cat-nav" aria-label="Categorías del menú">
+    <div class="cat-nav-inner" id="catNav"></div>
+  </nav>
+
+  <!-- ======= MENÚ (se genera desde data/menu.json) ======= -->
+  <main class="menu" id="menu">
+    <p class="loading" id="loading">Cargando el menú…</p>
+    <p class="no-results" id="noResults" hidden>Sin resultados para tu búsqueda. Prueba con otro término.</p>
+    <div id="secciones"></div>
+  </main>
+
+  <!-- ======= PIE DE PÁGINA ======= -->
+  <footer class="footer">
+    <p class="footer-brand">EL ASADOR <span>J"A</span></p>
+    <p>Parrilladas y Menestras</p>
+    <p id="footerHorario"></p>
+    <p id="footerDireccion"></p>
+    <p>
+      <a id="footerMaps" href="#" target="_blank" rel="noopener">Cómo llegar (Google Maps)</a>
+    </p>
+    <div class="footer-redes" id="footerRedes"></div>
+    <p class="footer-copy">Precios en USD. Gracias por visitarnos.</p>
+  </footer>
+
+  <!-- ======= BOTÓN FLOTANTE WHATSAPP ======= -->
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.6 2 6.5L4 29l7.8-2c1.3.7 2.7 1.1 4.2 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a9.9 9.9 0 1 1 8.5 3.6zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <!-- ======= BARRA DE PEDIDO (carrrito) ======= -->
+  <button class="cart-bar" id="cartBar" hidden aria-label="Ver mi pedido">
+    <span>🛒 Ver mi pedido (<span id="cartCount">0</span>)</span>
+    <strong id="cartTotalBar">$0.00</strong>
+  </button>
+
+  <!-- ======= MODAL DE DETALLE ======= -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar detalle">✕</button>
+      <img class="modal-img" id="modalImg" src="" alt="" width="1000" height="750">
+      <div class="modal-thumbs" id="modalThumbs"></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+        <h2 id="modalNombre"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-foot">
+          <span class="precio-pill precio-pill-lg" id="modalPrecio"></span>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="modalAdd" hidden>＋ Agregar al pedido</button>
+            <a class="btn btn-wa" id="modalWa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PANEL CARRITO ======= -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Mi pedido</h2>
+        <button class="modal-close" id="drawerClose" aria-label="Cerrar pedido">✕</button>
+      </div>
+      <ul class="drawer-list" id="drawerList"></ul>
+      <p class="drawer-empty" id="drawerEmpty">Todavía no agregaste platos.</p>
+      <div class="drawer-foot">
+        <div class="drawer-total"><span>Total</span><strong id="drawerTotal">$0.00</strong></div>
+        <a class="btn btn-wa btn-full" id="drawerWa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <button class="btn btn-link" id="drawerClear">Vaciar pedido</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
