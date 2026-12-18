@@ -1,26 +1,28 @@
 // ============================================================
-// CONFIGURACIÓN DEL LOCAL — edita SOLO este archivo
+// CONFIGURACION DEL LOCAL - edita SOLO este archivo
 // ============================================================
 window.CONFIG = {
-  // TODO: reemplaza por el número real de WhatsApp del local.
-  // Formato internacional sin "+" ni espacios: código de país (593 Ecuador) + número.
-  // Ejemplo: "593991234567"
-  WHATSAPP_NUMBER: "593XXXXXXXXX",
+  // Formato internacional sin "+" ni espacios: codigo de pais (593 Ecuador) + numero.
+  WHATSAPP_NUMBER: "593969880807",
 
-  // Mensaje inicial del botón flotante de WhatsApp
-  MENSAJE_SALUDO: "Hola El Asador J\"A, quiero ver el menú",
+  // Mensaje inicial del boton flotante de WhatsApp
+  MENSAJE_SALUDO: "Hola El Asador J\"A, quiero ver el menu",
 
-  // Datos del local (se muestran en el pie de página)
+  // Datos del local (se muestran en el pie de pagina)
   NOMBRE: "El Asador J\"A",
   SUBTITULO: "Parrilladas y Menestras",
-  HORARIO: "TODO: Lun a Dom · 11:00 – 22:00",
-  DIRECCION: "TODO: dirección del local",
-  MAPS_URL: "https://maps.google.com/?q=TODO", // TODO: enlace real de Google Maps
+  HORARIO: "Lun a Dom - 11:00 a 22:00",
+  DIRECCION: "S41C, 170146 Quito",
+  TELEFONO: "0969880807",
+  MAPS_URL: "https://maps.app.goo.gl/DM2aqpTx6eRdaDDx8?g_st=iw",
 
-  // Redes sociales (déjalas en "" para ocultarlas)
+  // Redes sociales (dejalas en "" para ocultarlas)
   INSTAGRAM_URL: "",
   FACEBOOK_URL: "",
   TIKTOK_URL: "",
+
+  // Leyenda legal para la subseccion Cervezas (editable)
+  LEYENDA_ALCOHOL: "Prohibida la venta de alcohol a menores de 18 años. Consuma con responsabilidad.",
 
   // Carrito de pedidos por WhatsApp: true = activado, false = desactivado
   CARRITO_ACTIVO: true,

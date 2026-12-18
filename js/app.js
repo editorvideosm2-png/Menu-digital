@@ -98,12 +98,12 @@
       lista.appendChild(li);
     });
 
-    // Mensaje de WhatsApp con el pedido completo
+        // Mensaje de WhatsApp con el pedido completo
     if (t.items > 0) {
       var lineas = ["Hola El Asador J\"A, quiero pedir:"];
       Object.keys(carrito).forEach(function (id) {
         var p = platosPorId[id];
-        if (p) lineas.push("• " + carrito[id] + " x " + p.nombre + " — " + precioFmt(p.precio * carrito[id]));
+        if (p) lineas.push("- " + carrito[id] + " x " + nombrePedido(p) + " - " + precioFmt(p.precio * carrito[id]));
       });
       lineas.push("Total: " + precioFmt(t.total));
       $("#drawerWa").href = waLink(lineas.join("\n"));
@@ -113,14 +113,19 @@
   }
 
   /* ---------------- Render del menú ---------------- */
+  function nombrePedido(plato) {
+    return (plato.grupo ? plato.grupo + " - " : "") + plato.nombre;
+  }
+
   function crearTarjeta(plato) {
     var agotado = plato.disponible === false;
+    var compacto = !plato.descripcion;
     var article = document.createElement("article");
-    article.className = "card" + (agotado ? " sin-foto" : "");
+    article.className = "card" + (agotado ? " sin-foto" : "") + (compacto ? " card-compacta" : "");
     article.tabIndex = 0;
     article.setAttribute("role", "button");
     article.dataset.id = plato.id;
-    article.setAttribute("aria-label", "Ver detalle de " + plato.nombre);
+    article.setAttribute("aria-label", "Ver detalle de " + nombrePedido(plato));
 
     var etiquetas = (plato.etiquetas || []).map(function (e) {
       return '<span class="badge">' + escapeHtml(e) + "</span>";
@@ -128,16 +133,16 @@
 
     article.innerHTML =
       '<div class="card-media">' +
-        '<img loading="lazy" decoding="async" width="480" height="360" alt="' + escapeHtml(plato.nombre) + '" src="' + escapeHtml(plato.imagen_thumb || plato.imagen) + '">' +
+        '<img loading="lazy" decoding="async" width="480" height="360" alt="' + escapeHtml(nombrePedido(plato)) + '" src="' + escapeHtml(plato.imagen_thumb || plato.imagen) + '">' +
         etiquetas +
         (agotado ? '<span class="agotado">Agotado</span>' : "") +
       "</div>" +
       '<div class="card-body">' +
         '<h3 class="card-nombre">' + escapeHtml(plato.nombre) + "</h3>" +
-        '<p class="card-desc">' + escapeHtml(plato.descripcion) + "</p>" +
+        (plato.descripcion ? '<p class="card-desc">' + escapeHtml(plato.descripcion) + "</p>" : "") +
         '<div class="card-foot">' +
           '<span class="precio-pill">' + precioFmt(plato.precio) + "</span>" +
-          (CARRITO_ACTIVO && !agotado ? '<button type="button" class="btn-add">＋ Agregar</button>' : "") +
+          (CARRITO_ACTIVO && !agotado ? '<button type="button" class="btn-add">+ Agregar</button>' : "") +
         "</div>" +
       "</div>";
 
@@ -152,7 +157,7 @@
         ev.stopPropagation();
         agregarAlPedido(plato.id);
         btnAdd.textContent = "✓ Agregado";
-        setTimeout(function () { btnAdd.textContent = "＋ Agregar"; }, 1100);
+        setTimeout(function () { btnAdd.textContent = "+ Agregar"; }, 1100);
       });
     }
     return article;
@@ -201,11 +206,37 @@
         sec.appendChild(desc);
       }
 
-      var grid = document.createElement("div");
-      grid.className = "grid";
-      visibles.filter(function (p) { return p.categoria === cat.id; })
-        .forEach(function (p) { grid.appendChild(crearTarjeta(p)); });
-      sec.appendChild(grid);
+      var platosCat = visibles.filter(function (p) { return p.categoria === cat.id; });
+
+      if (cat.subsecciones && cat.subsecciones.length) {
+        cat.subsecciones.forEach(function (sub) {
+          var platosSub = platosCat.filter(function (p) { return (p.subseccion || p.categoria) === sub.id; });
+          if (!platosSub.length) return;
+          var bloque = document.createElement("div");
+          bloque.className = "subseccion";
+          var h3 = document.createElement("h3");
+          h3.className = "subseccion-titulo";
+          h3.textContent = sub.nombre;
+          bloque.appendChild(h3);
+          var grid = document.createElement("div");
+          grid.className = "grid";
+          platosSub.forEach(function (p) { grid.appendChild(crearTarjeta(p)); });
+          bloque.appendChild(grid);
+          if (sub.id === "cervezas" && CFG.LEYENDA_ALCOHOL) {
+            var nota = document.createElement("p");
+            nota.className = "nota-legal";
+            nota.textContent = CFG.LEYENDA_ALCOHOL;
+            bloque.appendChild(nota);
+          }
+          sec.appendChild(bloque);
+        });
+      } else {
+        var grid = document.createElement("div");
+        grid.className = "grid";
+        platosCat.forEach(function (p) { grid.appendChild(crearTarjeta(p)); });
+        sec.appendChild(grid);
+      }
+
       seccionesBox.appendChild(sec);
     });
 
@@ -251,7 +282,7 @@
         var secVisible = false;
         $$(".card", sec).forEach(function (card) {
           var plato = platosPorId[card.dataset.id];
-          var texto = normalizar(plato ? plato.nombre + " " + plato.descripcion : "");
+          var texto = normalizar(plato ? (plato.nombre + " " + (plato.descripcion || "") + " " + (plato.grupo || "") + " " + (plato.subseccion || "") + " " + (plato.categoria || "")) : "");
           var mostrar = !q || texto.indexOf(q) !== -1;
           card.style.display = mostrar ? "" : "none";
           if (mostrar) { secVisible = true; hayVisibles = true; }
@@ -271,10 +302,10 @@
 
     var img = $("#modalImg");
     img.src = plato.imagen;
-    img.alt = plato.nombre;
+    img.alt = nombrePedido(plato);
 
-    $("#modalNombre").textContent = plato.nombre;
-    $("#modalDesc").textContent = plato.descripcion;
+    $("#modalNombre").textContent = nombrePedido(plato);
+    var descEl = $("#modalDesc"); descEl.textContent = plato.descripcion || ""; descEl.style.display = plato.descripcion ? "" : "none";
     $("#modalPrecio").textContent = precioFmt(plato.precio);
 
     $("#modalTags").innerHTML = (plato.etiquetas || []).map(function (e) {
@@ -307,7 +338,7 @@
 
     var wa = $("#modalWa");
     wa.style.display = agotado ? "none" : "";
-    wa.href = waLink('Hola, quisiera pedir: ' + plato.nombre + " (" + precioFmt(plato.precio) + ")");
+    wa.href = waLink("Hola, quisiera pedir: " + nombrePedido(plato) + " (" + precioFmt(plato.precio) + ")");
 
     overlay.hidden = false;
     document.body.classList.add("no-scroll");
@@ -383,9 +414,20 @@
 
   /* ---------------- Footer y enlaces desde config ---------------- */
   function aplicarConfig() {
-    $("#waFloat").href = waLink(CFG.MENSAJE_SALUDO || "Hola, quiero ver el menú");
-    if (CFG.HORARIO) $("#footerHorario").textContent = CFG.HORARIO;
-    if (CFG.DIRECCION) $("#footerDireccion").textContent = CFG.DIRECCION;
+    var wa = waLink(CFG.MENSAJE_SALUDO || "Hola, quiero ver el menú");
+    $("#waFloat").href = wa;
+    var heroWa = $("#heroWa");
+    if (heroWa) heroWa.href = wa;
+
+    var fh = $("#footerHorario"); if (CFG.HORARIO) { fh.textContent = CFG.HORARIO; } else { fh.style.display = "none"; }
+    var fd = $("#footerDireccion"); if (CFG.DIRECCION) { fd.textContent = CFG.DIRECCION; } else { fd.style.display = "none"; }
+    if (CFG.TELEFONO) {
+      var tel = $("#footerTelefono");
+      tel.textContent = "Tel: " + CFG.TELEFONO;
+      tel.href = "tel:+593" + String(CFG.TELEFONO).replace(/[^\d]/g, "").replace(/^0/, "");
+    } else {
+      $("#footerTelefono").style.display = "none";
+    }
     if (CFG.MAPS_URL) $("#footerMaps").href = CFG.MAPS_URL;
 
     var redes = [
