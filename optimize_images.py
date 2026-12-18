@@ -38,11 +38,34 @@ def main():
     if not ORIG_PLATOS.exists():
         print(f"ERROR: no existe {ORIG_PLATOS}")
         return
-    for src in sorted(ORIG_PLATOS.glob("*.png")):
-        if src.name.startswith("00_"):
+    for src in sorted(ORIG_PLATOS.rglob("*.png")):
+        name = src.name
+        if name.startswith("00_"):
             continue  # fondo se procesa aparte
-        base = src.stem  # ej: 01_especial_de_pollo
-        print(f"{src.name}")
+        # si viene de la subcarpeta porciones_bebidas_cervezas_el_asador_ja, normaliza nombres
+        mapping = {
+            "01_papa_frita.png": "25_papa_frita.png",
+            "02_papa_cocinada.png": "26_papa_cocinada.png",
+            "03_choclo.png": "27_choclo.png",
+            "04_consome.png": "28_consome.png",
+            "05_embutido.png": "29_embutido.png",
+            "06_bebida_200ml.png": "30_bebida_200ml.png",
+            "07_bebida_300ml.png": "31_bebida_300ml.png",
+            "08_bebida_1_35l.png": "32_bebida_1-35l.png",
+            "09_bebida_3l.png": "33_bebida_3l.png",
+            "10_vaso_jugo_o_quaker.png": "34_quaker_jugo_vaso.png",
+            "11_jarra_jugo_o_quaker.png": "35_quaker_jugo_jarra.png",
+            "12_club_850ml.png": "36_cerveza_club_850ml.png",
+            "13_club_330ml.png": "37_cerveza_club_330ml.png",
+            "14_pilsener_litro.png": "38_cerveza_pilsener_litro.png",
+            "15_heineken_330ml.png": "39_cerveza_heineken_330ml.png",
+            "16_heineken_600ml.png": "40_cerveza_heineken_600ml.png",
+            "17_corona_355ml.png": "41_cerveza_corona_355ml.png",
+        }
+        if src.parent.name == "porciones_bebidas_cervezas_el_asador_ja":
+            name = mapping.get(name, name)
+        base = Path(name).stem  # ej: 01_especial_de_pollo
+        print(f"{src.name} -> {name}")
         convertir(src, OUT_PLATOS / f"{base}.webp", 1000, 80)
         convertir(src, OUT_PLATOS / f"{base}-thumb.webp", 480, 75)
 
