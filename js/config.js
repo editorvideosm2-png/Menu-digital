@@ -26,4 +26,7 @@ window.CONFIG = {
 
   // Carrito de pedidos por WhatsApp: true = activado, false = desactivado
   CARRITO_ACTIVO: true,
+
+  // Fotos de los platos: false = menú solo con texto (sin fotos), true = mostrar fotos
+  MOSTRAR_FOTOS: false,
 };

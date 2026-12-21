@@ -236,7 +236,7 @@ a { color: var(--llama-2); }
   padding-left: 10px;
 }
 
-/* Tarjeta compacta (porciones/bebidas sin descripci?n) - misma imagen que platos */
+/* Tarjeta compacta (porciones/bebidas sin descripción) - solo con fotos */
 .card-compacta .card-body { padding: 14px 14px 14px 16px; justify-content: center; }
 .card-compacta .card-nombre { margin-bottom: 0; }
 .card-compacta .card-foot { padding-top: 12px; }
@@ -291,6 +291,23 @@ a { color: var(--llama-2); }
   font-size: 1.3rem; letter-spacing: .15em; color: #fff; z-index: 1;
 }
 .card.sin-foto img { filter: grayscale(40%) brightness(.7); }
+
+/* Tarjetas sin foto (MOSTRAR_FOTOS = false): solo texto */
+.card-texto { display: block; }
+.card-texto .card-body { padding: 15px 16px 16px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.card-tags .badge { position: static; }
+.card-texto .card-nombre { font-size: 1.2rem; margin-bottom: 6px; }
+.card-texto .card-desc {
+  display: block; -webkit-line-clamp: unset; -webkit-box-orient: initial;
+  overflow: visible; line-height: 1.45;
+}
+.agotado-tag {
+  font-size: .78rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--brasa);
+  border: 1px solid rgba(226, 53, 43, .5);
+  padding: 5px 12px; border-radius: 999px;
+}
 
 .card-body { flex: 1; min-width: 0; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; }
 .card-nombre {
@@ -356,6 +373,7 @@ a { color: var(--llama-2); }
 body.has-cart .wa-float { bottom: 96px; }
 
 /* ---------- BARRA CARRITO ---------- */
+.cart-bar[hidden] { display: none; }
 .cart-bar {
   position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 49;
   min-height: 58px;
@@ -407,6 +425,7 @@ body.has-cart .wa-float { bottom: 96px; }
 .modal-thumbs img.activa { border-color: var(--llama-2); opacity: 1; }
 
 .modal-body { padding: 16px 20px 24px; }
+.modal-texto .modal-body { padding-top: 58px; }
 .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .tag {
   background: rgba(255,122,26,.16); color: var(--llama-2);

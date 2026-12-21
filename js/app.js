@@ -7,6 +7,8 @@
 
   var CFG = window.CONFIG || {};
   var CARRITO_ACTIVO = CFG.CARRITO_ACTIVO !== false;
+  // false = menú sin fotos de platos (solo texto)
+  var MOSTRAR_FOTOS = CFG.MOSTRAR_FOTOS !== false;
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -121,7 +123,10 @@
     var agotado = plato.disponible === false;
     var compacto = !plato.descripcion;
     var article = document.createElement("article");
-    article.className = "card" + (agotado ? " sin-foto" : "") + (compacto ? " card-compacta" : "");
+    article.className = "card" +
+      (MOSTRAR_FOTOS ? "" : " card-texto") +
+      (agotado ? " sin-foto" : "") +
+      (compacto && MOSTRAR_FOTOS ? " card-compacta" : "");
     article.tabIndex = 0;
     article.setAttribute("role", "button");
     article.dataset.id = plato.id;
@@ -131,17 +136,26 @@
       return '<span class="badge">' + escapeHtml(e) + "</span>";
     }).join("");
 
+    var mediaHtml = MOSTRAR_FOTOS
+      ? '<div class="card-media">' +
+          '<img loading="lazy" decoding="async" width="480" height="360" alt="' + escapeHtml(nombrePedido(plato)) + '" src="' + escapeHtml(plato.imagen_thumb || plato.imagen) + '">' +
+          etiquetas +
+          (agotado ? '<span class="agotado">Agotado</span>' : "") +
+        "</div>"
+      : "";
+    var tagsHtml = !MOSTRAR_FOTOS && etiquetas
+      ? '<div class="card-tags">' + etiquetas + "</div>"
+      : "";
+
     article.innerHTML =
-      '<div class="card-media">' +
-        '<img loading="lazy" decoding="async" width="480" height="360" alt="' + escapeHtml(nombrePedido(plato)) + '" src="' + escapeHtml(plato.imagen_thumb || plato.imagen) + '">' +
-        etiquetas +
-        (agotado ? '<span class="agotado">Agotado</span>' : "") +
-      "</div>" +
+      mediaHtml +
       '<div class="card-body">' +
+        tagsHtml +
         '<h3 class="card-nombre">' + escapeHtml(plato.nombre) + "</h3>" +
         (plato.descripcion ? '<p class="card-desc">' + escapeHtml(plato.descripcion) + "</p>" : "") +
         '<div class="card-foot">' +
           '<span class="precio-pill">' + precioFmt(plato.precio) + "</span>" +
+          (agotado ? '<span class="agotado-tag">Agotado</span>' : "") +
           (CARRITO_ACTIVO && !agotado ? '<button type="button" class="btn-add">+ Agregar</button>' : "") +
         "</div>" +
       "</div>";
@@ -301,8 +315,21 @@
     var agotado = plato.disponible === false;
 
     var img = $("#modalImg");
-    img.src = plato.imagen;
-    img.alt = nombrePedido(plato);
+    var thumbs = $("#modalThumbs");
+    $(".modal").classList.toggle("modal-texto", !MOSTRAR_FOTOS);
+
+    if (MOSTRAR_FOTOS) {
+      img.style.display = "";
+      thumbs.style.display = "";
+      img.src = plato.imagen;
+      img.alt = nombrePedido(plato);
+    } else {
+      img.style.display = "none";
+      img.removeAttribute("src");
+      img.alt = "";
+      thumbs.style.display = "none";
+      thumbs.innerHTML = "";
+    }
 
     $("#modalNombre").textContent = nombrePedido(plato);
     var descEl = $("#modalDesc"); descEl.textContent = plato.descripcion || ""; descEl.style.display = plato.descripcion ? "" : "none";
@@ -313,23 +340,24 @@
     }).join("");
 
     // Galería: foto principal + foto de detalle (si existe, ej. Alitas)
-    var thumbs = $("#modalThumbs");
     thumbs.innerHTML = "";
-    var fotos = [plato.imagen];
-    if (plato.imagen_detalle) fotos.push(plato.imagen_detalle);
-    if (fotos.length > 1) {
-      fotos.forEach(function (f, i) {
-        var t = document.createElement("img");
-        t.src = f; t.alt = "Foto " + (i + 1) + " de " + plato.nombre;
-        t.width = 480; t.height = 360;
-        if (i === 0) t.classList.add("activa");
-        t.addEventListener("click", function () {
-          img.src = f;
-          $$("img", thumbs).forEach(function (x) { x.classList.remove("activa"); });
-          t.classList.add("activa");
+    if (MOSTRAR_FOTOS) {
+      var fotos = [plato.imagen];
+      if (plato.imagen_detalle) fotos.push(plato.imagen_detalle);
+      if (fotos.length > 1) {
+        fotos.forEach(function (f, i) {
+          var t = document.createElement("img");
+          t.src = f; t.alt = "Foto " + (i + 1) + " de " + plato.nombre;
+          t.width = 480; t.height = 360;
+          if (i === 0) t.classList.add("activa");
+          t.addEventListener("click", function () {
+            img.src = f;
+            $$("img", thumbs).forEach(function (x) { x.classList.remove("activa"); });
+            t.classList.add("activa");
+          });
+          thumbs.appendChild(t);
         });
-        thumbs.appendChild(t);
-      });
+      }
     }
 
     var btnAdd = $("#modalAdd");
