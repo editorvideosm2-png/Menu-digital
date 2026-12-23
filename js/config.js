@@ -27,6 +27,12 @@ window.CONFIG = {
   // Carrito de pedidos por WhatsApp: true = activado, false = desactivado
   CARRITO_ACTIVO: true,
 
+  // Recargo "para llevar": USD por cada plato de COMIDA (no aplica a bebidas)
+  RECARGO_LLEVAR_POR_PLATO: 0.25,
+
+  // Recargo fijo por pedido a domicilio (USD)
+  COSTO_DOMICILIO: 1.50,
+
   // Fotos de los platos: false = menú solo con texto (sin fotos), true = mostrar fotos
-  MOSTRAR_FOTOS: false,
+  MOSTRAR_FOTOS: true,
 };

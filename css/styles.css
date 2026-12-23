@@ -479,6 +479,41 @@ body.has-cart .wa-float { bottom: 96px; }
 .drawer-total { display: flex; justify-content: space-between; font-size: 1.15rem; margin-bottom: 14px; }
 .drawer-total strong { color: var(--llama-2); }
 
+/* ---------- AVISO Y MINI SISTEMA DE PEDIDO ---------- */
+.aviso-pedidos {
+  margin: 0 0 14px; padding: 10px 14px;
+  border: 1px solid var(--llama-1); border-radius: 999px;
+  background: rgba(255, 122, 26, .12);
+  color: var(--texto); font-size: .88rem; font-weight: 600; text-align: center;
+}
+.aviso-pedidos[hidden], .tipo-nota[hidden], .datos-domicilio[hidden],
+.drawer-linea[hidden], .dom-error[hidden] { display: none; }
+.tipo-pedido { margin-bottom: 14px; }
+.tipo-titulo { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-2); margin-bottom: 8px; }
+.tipo-opciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.tipo-opcion { flex: 1; min-width: 96px; cursor: pointer; }
+.tipo-opcion input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tipo-opcion span {
+  display: block; text-align: center; padding: 10px 8px;
+  border: 1px solid var(--tarjeta-borde); border-radius: 999px;
+  background: #241613; color: var(--texto-2); font-size: .9rem; font-weight: 600;
+}
+.tipo-opcion input:checked + span { background: var(--llama-1); border-color: var(--llama-1); color: #fff; }
+.tipo-opcion input:focus-visible + span { outline: 3px solid var(--llama-2); outline-offset: 2px; }
+.tipo-nota { margin: 8px 2px 0; color: var(--texto-2); font-size: .85rem; line-height: 1.45; }
+.datos-domicilio { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.datos-domicilio label { display: flex; flex-direction: column; gap: 5px; font-size: .85rem; font-weight: 600; color: var(--texto-2); }
+.datos-domicilio input {
+  width: 100%; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--tarjeta-borde); background: #120d0b;
+  color: var(--texto); font: inherit; font-size: .95rem;
+}
+.datos-domicilio input.campo-error { border-color: var(--brasa); }
+.dom-error { margin: 0; color: #ff8a80; font-size: .85rem; font-weight: 600; }
+.drawer-lineas { margin-bottom: 10px; }
+.drawer-linea { display: flex; justify-content: space-between; gap: 12px; color: var(--texto-2); font-size: .92rem; padding: 3px 0; }
+.drawer-linea strong { color: var(--texto); }
+
 /* ---------- FOOTER ---------- */
 .footer {
   text-align: center;

@@ -72,8 +72,8 @@
       "nombre": "Especial de Chuleta",
       "descripcion": "Papa frita · Ensalada · Filete de chuleta",
       "precio": 5.0,
-      "imagen": "img/platos/02_especial_de_chuleta.webp",
-      "imagen_thumb": "img/platos/02_especial_de_chuleta-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -88,8 +88,7 @@
       "imagen": "img/platos/03_alitas_bbq.webp",
       "imagen_thumb": "img/platos/03_alitas_bbq-thumb.webp",
       "etiquetas": [],
-      "disponible": true,
-      "imagen_detalle": "img/platos/24_alitas_4_salsas.webp"
+      "disponible": true
     },
     {
       "id": "churrasco",
@@ -99,8 +98,8 @@
       "nombre": "Churrasco",
       "descripcion": "Arroz · Papa frita · Ensalada · Aguacate · Huevo · Filete de carne",
       "precio": 5.99,
-      "imagen": "img/platos/04_churrasco.webp",
-      "imagen_thumb": "img/platos/04_churrasco-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [
         "Más pedido"
       ],
@@ -114,8 +113,8 @@
       "nombre": "Chuleta Parrillera",
       "descripcion": "Ensalada · Papas cocinadas · Chuleta · 2 chorizos paisas",
       "precio": 5.0,
-      "imagen": "img/platos/05_chuleta_parrillera.webp",
-      "imagen_thumb": "img/platos/05_chuleta_parrillera-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -127,8 +126,8 @@
       "nombre": "Hamburguesa",
       "descripcion": "Pan · Carne molida de res · Vegetales · Queso · Papa frita",
       "precio": 3.5,
-      "imagen": "img/platos/06_hamburguesa.webp",
-      "imagen_thumb": "img/platos/06_hamburguesa-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -140,8 +139,8 @@
       "nombre": "Parrillada Familiar",
       "descripcion": "4 sopas · 2 presas de pollo · 2 carnes · 2 chuletas · Papa · Choclo · Maduro · Ensalada · 1 chorizo · 1 botón · 1 morcilla",
       "precio": 19.99,
-      "imagen": "img/platos/07_parrillada_familiar.webp",
-      "imagen_thumb": "img/platos/07_parrillada_familiar-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [
         "Para compartir"
       ],
@@ -181,8 +180,8 @@
       "nombre": "Menestra de Carne",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Carne",
       "precio": 5.5,
-      "imagen": "img/platos/10_menestra_de_carne.webp",
-      "imagen_thumb": "img/platos/10_menestra_de_carne-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -194,8 +193,8 @@
       "nombre": "Menestra de Pollo",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo",
       "precio": 5.5,
-      "imagen": "img/platos/11_menestra_de_pollo.webp",
-      "imagen_thumb": "img/platos/11_menestra_de_pollo-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -207,8 +206,8 @@
       "nombre": "Menestra de Camarón",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Camarón",
       "precio": 5.5,
-      "imagen": "img/platos/12_menestra_de_camaron.webp",
-      "imagen_thumb": "img/platos/12_menestra_de_camaron-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -220,8 +219,8 @@
       "nombre": "Mixto Chuleta / Pollo",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y pollo",
       "precio": 6.5,
-      "imagen": "img/platos/13_mixto_chuleta_pollo.webp",
-      "imagen_thumb": "img/platos/13_mixto_chuleta_pollo-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -233,8 +232,8 @@
       "nombre": "Mixto Chuleta / Carne",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y carne",
       "precio": 6.5,
-      "imagen": "img/platos/14_mixto_chuleta_carne.webp",
-      "imagen_thumb": "img/platos/14_mixto_chuleta_carne-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -246,8 +245,8 @@
       "nombre": "Mixto Chuleta / Camarón",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y camarón",
       "precio": 6.5,
-      "imagen": "img/platos/15_mixto_chuleta_camaron.webp",
-      "imagen_thumb": "img/platos/15_mixto_chuleta_camaron-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -285,8 +284,8 @@
       "nombre": "Mixto Carne / Camarón",
       "descripcion": "Sopa · Arroz · Menestra · Ensalada · Maduro · Carne y camarón",
       "precio": 6.5,
-      "imagen": "img/platos/18_mixto_carne_camaron.webp",
-      "imagen_thumb": "img/platos/18_mixto_carne_camaron-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -298,8 +297,8 @@
       "nombre": "Costilla",
       "descripcion": "Papa frita · Ensalada · Costilla con salsa. Salsas: BBQ / Teriyaki / Mostaza / Picante",
       "precio": 8.99,
-      "imagen": "img/platos/19_costilla_bbq.webp",
-      "imagen_thumb": "img/platos/19_costilla_bbq-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -337,8 +336,8 @@
       "nombre": "Pincho de Camarón",
       "descripcion": "Camarón · Papa · Maduro · Ensalada · Chorizo",
       "precio": 3.5,
-      "imagen": "img/platos/22_pincho_de_camaron.webp",
-      "imagen_thumb": "img/platos/22_pincho_de_camaron-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -363,8 +362,8 @@
       "nombre": "Papa Frita",
       "descripcion": "",
       "precio": 2.0,
-      "imagen": "img/platos/25_papa_frita.webp",
-      "imagen_thumb": "img/platos/25_papa_frita-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -376,8 +375,8 @@
       "nombre": "Papa Cocinada",
       "descripcion": "",
       "precio": 2.0,
-      "imagen": "img/platos/26_papa_cocinada.webp",
-      "imagen_thumb": "img/platos/26_papa_cocinada-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -389,8 +388,8 @@
       "nombre": "Choclo",
       "descripcion": "",
       "precio": 1.0,
-      "imagen": "img/platos/27_choclo.webp",
-      "imagen_thumb": "img/platos/27_choclo-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -402,8 +401,8 @@
       "nombre": "Consomé",
       "descripcion": "",
       "precio": 1.5,
-      "imagen": "img/platos/28_consome.webp",
-      "imagen_thumb": "img/platos/28_consome-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },
@@ -415,8 +414,8 @@
       "nombre": "Embutido",
       "descripcion": "",
       "precio": 1.0,
-      "imagen": "img/platos/29_embutido.webp",
-      "imagen_thumb": "img/platos/29_embutido-thumb.webp",
+      "imagen": null,
+      "imagen_thumb": null,
       "etiquetas": [],
       "disponible": true
     },

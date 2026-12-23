@@ -9,6 +9,9 @@
   var CARRITO_ACTIVO = CFG.CARRITO_ACTIVO !== false;
   // false = menú sin fotos de platos (solo texto)
   var MOSTRAR_FOTOS = CFG.MOSTRAR_FOTOS !== false;
+  // Recargos del mini sistema de pedidos (editable en js/config.js)
+  var RECARGO_LLEVAR = Number(CFG.RECARGO_LLEVAR_POR_PLATO) || 0; // USD por plato de comida
+  var COSTO_DOMICILIO = Number(CFG.COSTO_DOMICILIO) || 0; // USD fijo por pedido a domicilio
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -30,6 +33,7 @@
 
   var platosPorId = {};
   var carrito = {}; // id -> cantidad
+  var tipoPedido = "local"; // "local" | "llevar" | "domicilio"
   var ultimoFoco = null;
 
   /* ---------------- Carrito (con persistencia local) ---------------- */
@@ -43,13 +47,59 @@
     } catch (e) {}
   }
 
+  /* Tipo de pedido y datos de domicilio (persistentes) */
+  function leerDomicilio() {
+    function val(id) { var el = $("#" + id); return el ? el.value.trim() : ""; }
+    return { nombre: val("domNombre"), direccion: val("domDireccion"), referencia: val("domReferencia") };
+  }
+  function guardarTipoYDomicilio() {
+    try {
+      localStorage.setItem("asador-tipo-pedido", tipoPedido);
+      localStorage.setItem("asador-domicilio", JSON.stringify(leerDomicilio()));
+    } catch (e) {}
+  }
+  function cargarTipoYDomicilio() {
+    try {
+      var tipo = localStorage.getItem("asador-tipo-pedido");
+      if (["local", "llevar", "domicilio"].indexOf(tipo) !== -1) tipoPedido = tipo;
+      var datos = JSON.parse(localStorage.getItem("asador-domicilio") || "{}");
+      if (datos && typeof datos === "object") {
+        if (datos.nombre) $("#domNombre").value = datos.nombre;
+        if (datos.direccion) $("#domDireccion").value = datos.direccion;
+        if (datos.referencia) $("#domReferencia").value = datos.referencia;
+      }
+    } catch (e) {}
+    $$('input[name="tipoPedido"]').forEach(function (r) { r.checked = r.value === tipoPedido; });
+  }
+  function validarDomicilio() {
+    if (tipoPedido !== "domicilio") return true;
+    var d = leerDomicilio();
+    var ok = true, primero = null;
+    [["domNombre", d.nombre], ["domDireccion", d.direccion]].forEach(function (par) {
+      var el = $("#" + par[0]);
+      var valido = !!par[1];
+      if (el) el.classList.toggle("campo-error", !valido);
+      if (!valido) { ok = false; if (!primero) primero = el; }
+    });
+    var err = $("#domError");
+    if (err) err.hidden = ok;
+    if (!ok && primero) primero.focus();
+    return ok;
+  }
+
   function totalCarrito() {
-    var total = 0, items = 0;
+    var subtotal = 0, items = 0, comida = 0;
     Object.keys(carrito).forEach(function (id) {
       var p = platosPorId[id];
-      if (p && carrito[id] > 0) { total += p.precio * carrito[id]; items += carrito[id]; }
+      if (p && carrito[id] > 0) {
+        subtotal += p.precio * carrito[id];
+        items += carrito[id];
+        if (p.categoria !== "bebidas") comida += carrito[id]; // el recargo para llevar es solo en comida
+      }
     });
-    return { total: total, items: items };
+    var recargo = tipoPedido === "llevar" ? comida * RECARGO_LLEVAR : 0;
+    var envio = tipoPedido === "domicilio" && items > 0 ? COSTO_DOMICILIO : 0;
+    return { total: subtotal + recargo + envio, subtotal: subtotal, items: items, comida: comida, recargo: recargo, envio: envio };
   }
 
   function agregarAlPedido(id) {
@@ -76,6 +126,22 @@
     $("#cartTotalBar").textContent = precioFmt(t.total);
     $("#drawerTotal").textContent = precioFmt(t.total);
     $("#drawerEmpty").style.display = t.items ? "none" : "";
+
+    // Mini sistema por tipo de pedido: desglose y datos de domicilio
+    $("#drawerSubtotal").textContent = precioFmt(t.subtotal);
+    $("#lineaRecargo").hidden = !(tipoPedido === "llevar" && t.recargo > 0);
+    $("#recargoLabel").textContent = "Para llevar (" + t.comida + " plato(s) x " + precioFmt(RECARGO_LLEVAR) + ")";
+    $("#drawerRecargo").textContent = precioFmt(t.recargo);
+    $("#lineaEnvio").hidden = !(tipoPedido === "domicilio" && t.envio > 0);
+    $("#drawerEnvio").textContent = precioFmt(t.envio);
+    $("#datosDomicilio").hidden = tipoPedido !== "domicilio";
+    var nota = $("#tipoNota");
+    nota.textContent = tipoPedido === "llevar"
+      ? "Recargo de " + precioFmt(RECARGO_LLEVAR) + " por plato de comida (no aplica a bebidas)."
+      : tipoPedido === "domicilio"
+        ? "Envío: " + precioFmt(COSTO_DOMICILIO) + " por pedido. Completa tus datos."
+        : "Consumo en el local, sin recargo.";
+    nota.hidden = !nota.textContent;
 
     var lista = $("#drawerList");
     lista.innerHTML = "";
@@ -107,6 +173,20 @@
         var p = platosPorId[id];
         if (p) lineas.push("- " + carrito[id] + " x " + nombrePedido(p) + " - " + precioFmt(p.precio * carrito[id]));
       });
+      lineas.push("Subtotal: " + precioFmt(t.subtotal));
+      if (tipoPedido === "llevar") {
+        lineas.push("Tipo: Para llevar");
+        if (t.recargo > 0) lineas.push("Recargo para llevar (" + t.comida + " plato(s) x " + precioFmt(RECARGO_LLEVAR) + "): " + precioFmt(t.recargo));
+      } else if (tipoPedido === "domicilio") {
+        lineas.push("Tipo: A domicilio");
+        lineas.push("Envío a domicilio: " + precioFmt(t.envio));
+        var d = leerDomicilio();
+        if (d.nombre) lineas.push("Nombre: " + d.nombre);
+        if (d.direccion) lineas.push("Dirección: " + d.direccion);
+        if (d.referencia) lineas.push("Referencia: " + d.referencia);
+      } else {
+        lineas.push("Tipo: En el local");
+      }
       lineas.push("Total: " + precioFmt(t.total));
       $("#drawerWa").href = waLink(lineas.join("\n"));
     } else {
@@ -122,11 +202,13 @@
   function crearTarjeta(plato) {
     var agotado = plato.disponible === false;
     var compacto = !plato.descripcion;
+    // Foto por plato: si imagen es null, la tarjeta va solo con texto
+    var tieneFoto = MOSTRAR_FOTOS && !!plato.imagen;
     var article = document.createElement("article");
     article.className = "card" +
-      (MOSTRAR_FOTOS ? "" : " card-texto") +
+      (tieneFoto ? "" : " card-texto") +
       (agotado ? " sin-foto" : "") +
-      (compacto && MOSTRAR_FOTOS ? " card-compacta" : "");
+      (compacto && tieneFoto ? " card-compacta" : "");
     article.tabIndex = 0;
     article.setAttribute("role", "button");
     article.dataset.id = plato.id;
@@ -136,14 +218,14 @@
       return '<span class="badge">' + escapeHtml(e) + "</span>";
     }).join("");
 
-    var mediaHtml = MOSTRAR_FOTOS
+    var mediaHtml = tieneFoto
       ? '<div class="card-media">' +
           '<img loading="lazy" decoding="async" width="480" height="360" alt="' + escapeHtml(nombrePedido(plato)) + '" src="' + escapeHtml(plato.imagen_thumb || plato.imagen) + '">' +
           etiquetas +
           (agotado ? '<span class="agotado">Agotado</span>' : "") +
         "</div>"
       : "";
-    var tagsHtml = !MOSTRAR_FOTOS && etiquetas
+    var tagsHtml = !tieneFoto && etiquetas
       ? '<div class="card-tags">' + etiquetas + "</div>"
       : "";
 
@@ -316,9 +398,10 @@
 
     var img = $("#modalImg");
     var thumbs = $("#modalThumbs");
-    $(".modal").classList.toggle("modal-texto", !MOSTRAR_FOTOS);
+    var tieneFoto = MOSTRAR_FOTOS && !!plato.imagen;
+    $(".modal").classList.toggle("modal-texto", !tieneFoto);
 
-    if (MOSTRAR_FOTOS) {
+    if (tieneFoto) {
       img.style.display = "";
       thumbs.style.display = "";
       img.src = plato.imagen;
@@ -341,7 +424,7 @@
 
     // Galería: foto principal + foto de detalle (si existe, ej. Alitas)
     thumbs.innerHTML = "";
-    if (MOSTRAR_FOTOS) {
+    if (tieneFoto) {
       var fotos = [plato.imagen];
       if (plato.imagen_detalle) fotos.push(plato.imagen_detalle);
       if (fotos.length > 1) {
@@ -447,6 +530,16 @@
     var heroWa = $("#heroWa");
     if (heroWa) heroWa.href = wa;
 
+    // Aviso visible de recargos (textos desde config.js)
+    var aviso = $("#avisoPedidos");
+    if (aviso) {
+      var partes = [];
+      if (RECARGO_LLEVAR > 0) partes.push("Para llevar: +" + precioFmt(RECARGO_LLEVAR) + " por plato de comida");
+      if (COSTO_DOMICILIO > 0) partes.push("A domicilio: +" + precioFmt(COSTO_DOMICILIO) + " por pedido");
+      aviso.textContent = partes.join(" · ");
+      aviso.hidden = !(CARRITO_ACTIVO && partes.length);
+    }
+
     var fh = $("#footerHorario"); if (CFG.HORARIO) { fh.textContent = CFG.HORARIO; } else { fh.style.display = "none"; }
     var fd = $("#footerDireccion"); if (CFG.DIRECCION) { fd.textContent = CFG.DIRECCION; } else { fd.style.display = "none"; }
     if (CFG.TELEFONO) {
@@ -492,6 +585,25 @@
     });
     $("#drawerClear").addEventListener("click", function () {
       carrito = {}; guardarCarrito(); renderCarrito();
+    });
+
+    // Mini sistema: tipo de pedido + datos de domicilio
+    cargarTipoYDomicilio();
+    $$('input[name="tipoPedido"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        if (radio.checked) { tipoPedido = radio.value; guardarTipoYDomicilio(); renderCarrito(); }
+      });
+    });
+    ["domNombre", "domDireccion", "domReferencia"].forEach(function (id) {
+      var input = $("#" + id);
+      if (input) input.addEventListener("input", function () {
+        input.classList.remove("campo-error");
+        guardarTipoYDomicilio();
+        renderCarrito();
+      });
+    });
+    $("#drawerWa").addEventListener("click", function (e) {
+      if (!validarDomicilio()) e.preventDefault();
     });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
