@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El Asador J"A - Menu Digital | Parrilladas y Menestras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #0d0907; }
+  .cat-nav, .search, .hero-actions, .wa-float, .cart-bar, .modal-overlay, .drawer-overlay, .loading, .no-results { display: none !important; }
+  .hero-embers { display: none !important; }
+  /* Hero compacto */
+  .hero { min-height: 0 !important; padding: 4mm 6mm !important; }
+  .hero-logo { max-height: 38mm !important; width: auto !important; }
+  /* Layout compacto de tarjetas para impresion */
+  .grid { display: block; }
+  .card { display: block; break-inside: avoid; margin-bottom: 3mm; padding: 1.5mm; border: 1px solid #3a2417; border-radius: 8pt; background: linear-gradient(180deg, #261815, #1a110d); }
+  .card-media { display: flex; justify-content: center; margin-bottom: 1mm; }
+  .card-media img { max-height: 55pt; max-width: 100%; object-fit: contain; }
+  .card-body { padding: 0; }
+  .card-nombre { font-size: 10pt; margin-bottom: 1mm; }
+  .card-desc { font-size: 8pt; margin-top: 1mm; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-foot { margin-top: 1mm; }
+  .precio-pill { font-size: 8pt; padding: 2pt 6pt; }
+  .seccion, .subseccion { break-inside: avoid; }
+}
+.footer-cta { display: flex; align-items: center; gap: 8mm; margin-top: 6mm; padding: 4mm 6mm; border-radius: 4mm; color: #fff7ee; background: linear-gradient(135deg, #100a07 0%, #1d120d 60%, #2a160d 100%); }
+.cta-title { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 700; font-size: 15pt; letter-spacing: .05em; text-transform: uppercase; color: #ffb02e; }
+.cta-sub { margin-top: 1.2mm; font-size: 8.4pt; color: #e9d6c5; line-height: 1.45; }
+.cta-qr { width: 27mm; height: 27mm; flex: 0 0 auto; border-radius: 2mm; background: #fff7ee; padding: 0.8mm; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-badge">🔥 Parrilla al carbón</p>
+    <img class="hero-logo" src="img/logo.webp" width="512" height="767" alt="Logo de El Asador J&quot;A">
+    <p class="hero-eyebrow">Parrilladas y Menestras</p>
+    <h1 class="hero-title">EL ASADOR <span>J"A</span></h1>
+    <p class="hero-sub">Fuego, sabor y los mejores platos a la parrilla</p>
+  </div>
+</header>
+<main class="menu">
+<section class="seccion" id="sec-especiales">
+<h2 class="seccion-titulo">Especiales</h2>
+<p class="seccion-desc">Los clásicos de la casa, listos para disfrutar</p>
+<div class="grid">
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Especial de Pollo" src="img/platos/01_especial_de_pollo-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Especial de Pollo</h3>
+<p class="card-desc">Papa frita · Ensalada · Filete de pollo</p>
+<div class="card-foot">
+<span class="precio-pill">$4.00</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Especial de Chuleta" src="img/platos/02_especial_de_chuleta-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Especial de Chuleta</h3>
+<p class="card-desc">Papa frita · Ensalada · Filete de chuleta</p>
+<div class="card-foot">
+<span class="precio-pill">$5.00</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Alitas" src="img/platos/03_alitas_bbq-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Alitas</h3>
+<p class="card-desc">Papa frita · Ensalada · 6 alitas con salsa. Salsas: BBQ / Teriyaki / Mostaza / Picante</p>
+<div class="card-foot">
+<span class="precio-pill">$5.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Churrasco" src="img/platos/04_churrasco-thumb.webp">
+<
+s
+p
+a
+n
+ 
+c
+l
+a
+s
+s
+=
+"
+b
+a
+d
+g
+e
+"
+>
+M
+Á
+S
+ 
+P
+E
+D
+I
+D
+O
+<
+/
+s
+p
+a
+n
+>
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Churrasco</h3>
+<p class="card-desc">Arroz · Papa frita · Ensalada · Aguacate · Huevo · Filete de carne</p>
+<div class="card-foot">
+<span class="precio-pill">$5.99</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Chuleta Parrillera" src="img/platos/05_chuleta_parrillera-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Chuleta Parrillera</h3>
+<p class="card-desc">Ensalada · Papas cocinadas · Chuleta · 2 chorizos paisas</p>
+<div class="card-foot">
+<span class="precio-pill">$5.00</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Hamburguesa" src="img/platos/06_hamburguesa-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Hamburguesa</h3>
+<p class="card-desc">Pan · Carne molida de res · Vegetales · Queso · Papa frita</p>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-parrilladas">
+<h2 class="seccion-titulo">Parrilladas</h2>
+<p class="seccion-desc">A la parrilla, como se debe</p>
+<div class="grid">
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Parrillada Familiar" src="img/platos/07_parrillada_familiar-thumb.webp">
+<
+s
+p
+a
+n
+ 
+c
+l
+a
+s
+s
+=
+"
+b
+a
+d
+g
+e
+"
+>
+P
+A
+R
+A
+ 
+C
+O
+M
+P
+A
+R
+T
+I
+R
+<
+/
+s
+p
+a
+n
+>
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Parrillada Familiar</h3>
+<p class="card-desc">4 sopas · 2 presas de pollo · 2 carnes · 2 chuletas · Papa · Choclo · Maduro · Ensalada · 1 chorizo · 1 botón · 1 morcilla</p>
+<div class="card-foot">
+<span class="precio-pill">$19.99</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Parrillada Personal" src="img/platos/08_parrillada_personal-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Parrillada Personal</h3>
+<p class="card-desc">1 presa de pollo · 1 carne · 1 chuleta · Papa · Choclo · Maduro · Ensalada · Chorizo</p>
+<div class="card-foot">
+<span class="precio-pill">$7.99</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-menestras">
+<h2 class="seccion-titulo">Menestras</h2>
+<p class="seccion-desc">Con sopa, arroz, menestra, ensalada y maduro</p>
+<div class="grid">
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Menestra de Chuleta" src="img/platos/09_menestra_de_chuleta-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Menestra de Chuleta</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta</p>
+<div class="card-foot">
+<span class="precio-pill">$5.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Menestra de Carne" src="img/platos/10_menestra_de_carne-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Menestra de Carne</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Carne</p>
+<div class="card-foot">
+<span class="precio-pill">$5.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Menestra de Pollo" src="img/platos/11_menestra_de_pollo-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Menestra de Pollo</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo</p>
+<div class="card-foot">
+<span class="precio-pill">$5.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Menestra de Camarón" src="img/platos/12_menestra_de_camaron-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Menestra de Camarón</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Camarón</p>
+<div class="card-foot">
+<span class="precio-pill">$5.50</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-mixtos">
+<h2 class="seccion-titulo">Mixtos</h2>
+<p class="seccion-desc">Dos proteínas en un solo plato</p>
+<div class="grid">
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Chuleta / Pollo" src="img/platos/13_mixto_chuleta_pollo-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Chuleta / Pollo</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y pollo</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Chuleta / Carne" src="img/platos/14_mixto_chuleta_carne-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Chuleta / Carne</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y carne</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Chuleta / Camarón" src="img/platos/15_mixto_chuleta_camaron-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Chuleta / Camarón</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Chuleta y camarón</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Pollo / Carne" src="img/platos/16_mixto_pollo_carne-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Pollo / Carne</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo y carne</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Pollo / Camarón" src="img/platos/17_mixto_pollo_camaron-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Pollo / Camarón</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Pollo y camarón</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Mixto Carne / Camarón" src="img/platos/18_mixto_carne_camaron-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Mixto Carne / Camarón</h3>
+<p class="card-desc">Sopa · Arroz · Menestra · Ensalada · Maduro · Carne y camarón</p>
+<div class="card-foot">
+<span class="precio-pill">$6.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Costilla" src="img/platos/19_costilla_bbq-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Costilla</h3>
+<p class="card-desc">Papa frita · Ensalada · Costilla con salsa. Salsas: BBQ / Teriyaki / Mostaza / Picante</p>
+<div class="card-foot">
+<span class="precio-pill">$8.99</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-pinchos">
+<h2 class="seccion-titulo">Pinchos</h2>
+<p class="seccion-desc">Perfectos para picar o acompañar</p>
+<div class="grid">
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Pincho de Pollo" src="img/platos/20_pincho_de_pollo-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Pincho de Pollo</h3>
+<p class="card-desc">Filete de pollo · Papa · Maduro · Ensalada · Chorizo</p>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Pincho de Carne" src="img/platos/21_pincho_de_carne-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Pincho de Carne</h3>
+<p class="card-desc">Filete de carne · Papa · Choclo · Maduro · Ensalada · Chorizo</p>
+<div class="card-foot">
+<span class="precio-pill">$4.00</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Pincho de Camarón" src="img/platos/22_pincho_de_camaron-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Pincho de Camarón</h3>
+<p class="card-desc">Camarón · Papa · Maduro · Ensalada · Chorizo</p>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+<article class="card">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Pinchos Mixtos" src="img/platos/23_pinchos_mixtos-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Pinchos Mixtos</h3>
+<p class="card-desc">Pollo · Carne o Camarón · Papa · Maduro · Ensalada · Chorizo</p>
+<div class="card-foot">
+<span class="precio-pill">$5.00</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-porciones">
+<h2 class="seccion-titulo">Porciones</h2>
+<div class="grid">
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Papa Frita" src="img/platos/25_papa_frita-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Papa Frita</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Papa Cocinada" src="img/platos/26_papa_cocinada-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Papa Cocinada</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Choclo" src="img/platos/27_choclo-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Choclo</h3>
+<div class="card-foot">
+<span class="precio-pill">$1.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Consomé" src="img/platos/28_consome-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Consomé</h3>
+<div class="card-foot">
+<span class="precio-pill">$1.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Embutido" src="img/platos/29_embutido-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Embutido</h3>
+<div class="card-foot">
+<span class="precio-pill">$1.00</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="seccion" id="sec-bebidas">
+<h2 class="seccion-titulo">Bebidas</h2>
+<div class="subseccion">
+<h3 class="subseccion-titulo">Bebidas</h3>
+<div class="grid">
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Bebida 200 ml" src="img/platos/30_bebida_200ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Bebida 200 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$0.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Bebida 300 ml" src="img/platos/31_bebida_300ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Bebida 300 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$0.75</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Bebida 1.35 L" src="img/platos/32_bebida_1-35l-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Bebida 1.35 L</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Bebida 3 Litros" src="img/platos/33_bebida_3l-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Bebida 3 Litros</h3>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+<div class="subseccion">
+<h3 class="subseccion-titulo">Quaker y Jugo Natural</h3>
+<div class="grid">
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Vaso" src="img/platos/34_quaker_jugo_vaso-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Vaso</h3>
+<div class="card-foot">
+<span class="precio-pill">$1.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Jarra" src="img/platos/35_quaker_jugo_jarra-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Jarra</h3>
+<div class="card-foot">
+<span class="precio-pill">$3.00</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+<div class="subseccion">
+<h3 class="subseccion-titulo">Cervezas</h3>
+<div class="grid">
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Club 850 ml" src="img/platos/36_cerveza_club_850ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Club 850 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Club 330 ml" src="img/platos/37_cerveza_club_330ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Club 330 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Pilsener Litro" src="img/platos/38_cerveza_pilsener_litro-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Pilsener Litro</h3>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Heineken 330 ml" src="img/platos/39_cerveza_heineken_330ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Heineken 330 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Heineken 600 ml" src="img/platos/40_cerveza_heineken_600ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Heineken 600 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$3.50</span>
+</div>
+</div>
+</article>
+<article class="card card-compacta">
+<div class="card-media">
+<img loading="lazy" decoding="async" width="480" height="360" alt="Corona 355 ml" src="img/platos/41_cerveza_corona_355ml-thumb.webp">
+</div>
+<div class="card-body">
+<h3 class="card-nombre">Corona 355 ml</h3>
+<div class="card-foot">
+<span class="precio-pill">$2.00</span>
+</div>
+</div>
+</article>
+</div>
+<p class="nota-legal">Prohibida la venta de alcohol a menores de 18 años. Consuma con responsabilidad.</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <p class="footer-brand">EL ASADOR <span>J"A</span></p>
+  <p class="footer-tagline">Parrilladas y Menestras</p>
+  <p>Horario: Lun a Dom - 11:00 a 22:00</p>
+  <p>Dirección: S41C, 170146 Quito</p>
+  <p><a href="tel:+5930969880807>Tel: 0969880807</a></p>
+  <div class="footer-cta">
+    <div>
+      <div class="cta-title">Pide por WhatsApp</div>
+      <div class="cta-sub">Escanea el código QR para ver el menú digital actualizado y hacer tu pedido.</div>
+    </div>
+    <img class="cta-qr" src="../qr-menu.png" alt="QR del menú">
+  </div>
+  <p class="footer-copy">Precios en USD. Gracias por visitarnos.</p>
+</footer>
+</body>
+</html>

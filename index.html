@@ -52,6 +52,7 @@
   </nav>
 
   <main class="menu" id="menu">
+    <p class="aviso-pedidos" id="avisoPedidos" hidden></p>
     <p class="loading" id="loading">Cargando el menú...</p>
     <p class="no-results" id="noResults" hidden>Sin resultados para tu búsqueda. Prueba con otro término.</p>
     <div id="secciones"></div>
@@ -108,6 +109,26 @@
       <ul class="drawer-list" id="drawerList"></ul>
       <p class="drawer-empty" id="drawerEmpty">Todavía no agregaste platos.</p>
       <div class="drawer-foot">
+        <div class="tipo-pedido">
+          <span class="tipo-titulo" id="tipoTitulo">Tipo de pedido</span>
+          <div class="tipo-opciones" role="radiogroup" aria-labelledby="tipoTitulo">
+            <label class="tipo-opcion"><input type="radio" name="tipoPedido" value="local" checked><span>En el local</span></label>
+            <label class="tipo-opcion"><input type="radio" name="tipoPedido" value="llevar"><span>Para llevar</span></label>
+            <label class="tipo-opcion"><input type="radio" name="tipoPedido" value="domicilio"><span>A domicilio</span></label>
+          </div>
+          <p class="tipo-nota" id="tipoNota"></p>
+        </div>
+        <div class="datos-domicilio" id="datosDomicilio" hidden>
+          <label>Nombre<input id="domNombre" type="text" autocomplete="name" placeholder="Tu nombre"></label>
+          <label>Dirección exacta<input id="domDireccion" type="text" autocomplete="street-address" placeholder="Calle, número, sector..."></label>
+          <label>Referencia (opcional)<input id="domReferencia" type="text" placeholder="Ej. casa roja, frente al parque..."></label>
+          <p class="dom-error" id="domError" hidden>Completa tu nombre y dirección para pedir a domicilio.</p>
+        </div>
+        <div class="drawer-lineas">
+          <div class="drawer-linea"><span>Subtotal</span><strong id="drawerSubtotal">$0.00</strong></div>
+          <div class="drawer-linea" id="lineaRecargo" hidden><span id="recargoLabel">Para llevar</span><strong id="drawerRecargo">$0.00</strong></div>
+          <div class="drawer-linea" id="lineaEnvio" hidden><span>Envío a domicilio</span><strong id="drawerEnvio">$0.00</strong></div>
+        </div>
         <div class="drawer-total"><span>Total</span><strong id="drawerTotal">$0.00</strong></div>
         <a class="btn btn-wa btn-full" id="drawerWa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
         <button class="btn btn-link" id="drawerClear">Vaciar pedido</button>

@@ -1,6 +1,6 @@
 /* El Asador J"A — Service Worker: caché offline básico.
    Sube el número de versión cada vez que cambies HTML/CSS/JS. */
-var CACHE = "asador-ja-v6";
+var CACHE = "asador-ja-v9";
 
 var PRECACHE = [
   "./",
